@@ -1,19 +1,62 @@
 {
   "compilerOptions": {
     "strict": true,
-    "target": "es2020",
-    "module": "nodeNext",
-    "moduleResolution": "nodeNext",
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2022", "DOM"],
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "outDir": "./dist",
+    "rootDir": "./",
+    "baseUrl": "./",
+    "paths": {
+      "@/*": ["scripts/*"],
+      "@models/*": ["scripts/models/*"],
+      "@core/*": ["scripts/core/*"],
+      "@types/*": ["scripts/types/*"],
+      "@utils/*": ["scripts/utils/*"],
+      "@commands/*": ["scripts/commands/*"]
+    },
     "typeRoots": [
       "./scripts/types",
       "./node_modules/@types"
     ],
-    "esModuleInterop": true
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmitOnError": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitReturns": true,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noUncheckedIndexedAccess": true,
+    "useUnknownInCatchVariables": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "incremental": true,
+    "tsBuildInfoFile": "./dist/.tsbuildinfo"
   },
   "ts-node": {
     "esm": true,
-    "transpileOnly": true
+    "transpileOnly": true,
+    "swc": true
   },
+  "include": [
+    "scripts/**/*",
+    "tests/**/*"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "temp",
+    ".api",
+    ".gh-pages"
+  ],
   "files": [
     "node_modules/jest-expect-message/types/index.d.ts"
   ]
